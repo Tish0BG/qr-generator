@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR генератор</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>QR генератор</h1>
+    <p class="subtitle">Въведи текст или линк и изтегли QR кода като PNG или SVG.</p>
+
+    <label for="text">Текст или URL</label>
+    <textarea id="text" rows="3" placeholder="https://example.com">https://github.com</textarea>
+
+    <div class="row">
+      <div class="field">
+        <label for="size">Размер (px)</label>
+        <select id="size">
+          <option value="256">256</option>
+          <option value="384" selected>384</option>
+          <option value="512">512</option>
+          <option value="1024">1024</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ecl">Корекция на грешки</label>
+        <select id="ecl">
+          <option value="L">Ниска (L)</option>
+          <option value="M" selected>Средна (M)</option>
+          <option value="Q">Висока (Q)</option>
+          <option value="H">Максимална (H)</option>
+        </select>
+      </div>
+      <div class="field color">
+        <label for="fg">Цвят</label>
+        <input type="color" id="fg" value="#111111">
+      </div>
+      <div class="field color">
+        <label for="bg">Фон</label>
+        <input type="color" id="bg" value="#ffffff">
+      </div>
+    </div>
+
+    <div class="preview">
+      <canvas id="canvas" aria-label="QR код"></canvas>
+      <p id="error" class="error" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button id="png" type="button">Изтегли PNG</button>
+      <button id="svg" type="button" class="secondary">Изтегли SVG</button>
+    </div>
+  </main>
+
+  <footer>Всичко се генерира в браузъра — нищо не се изпраща към сървър.</footer>
+
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
